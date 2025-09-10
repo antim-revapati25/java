@@ -110,13 +110,15 @@ Each process (JVM instance) divides memory into several areas:
 ### 🔎 Code Execution Flow in JVM
 
 ``` mermaid
-flowchart LR
-    A[Java Source Code] --> B[javac Compiler]
-    B --> C[Bytecode (.class)]
-    C --> D[JVM Process]
-    D --> E[JIT Compiler]
-    E --> F[Native Machine Code]
-    F --> G[CPU Execution]
+flowchart TD
+    A["Java Source Code (.java)"] --> B["javac Compiler"]
+    B --> C["Bytecode (.class)"]
+    C --> D["JVM - Java Virtual Machine"]
+    D --> E["Class Loader"]
+    E --> F["Bytecode Verifier"]
+    F --> G["Interpreter + JIT Compiler"]
+    G --> H["Native Machine Code Execution"]
+
 ```
 
 ------------------------------------------------------------------------
